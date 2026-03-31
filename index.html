@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ShopVerse - Online Marketplace</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <header>
+    <div class="topbar">
+      <div class="logo">ShopVerse</div>
+
+      <div class="search-box">
+        <input
+          type="text"
+          id="searchInput"
+          placeholder="Search products..."
+          onkeydown="handleSearchKey(event)"
+        />
+        <button onclick="searchProducts()">Search</button>
+      </div>
+
+      <button id="cartCount" onclick="scrollToCart()">Cart (0)</button>
+    </div>
+
+    <nav>
+      <a href="#" onclick="showPage('home'); return false;">Today's Deals</a>
+      <a href="#" onclick="showPage('Electronics'); return false;">Electronics</a>
+      <a href="#" onclick="showPage('Fashion'); return false;">Fashion</a>
+      <a href="#" onclick="showPage('Home'); return false;">Home</a>
+      <a href="#" onclick="showPage('Beauty'); return false;">Beauty</a>
+      <a href="#" onclick="showPage('Books'); return false;">Books</a>
+      <a href="#" onclick="showPage('Sports'); return false;">Sports</a>
+      <a href="#" onclick="showPage('seller'); return false;">Sell</a>
+    </nav>
+  </header>
+
+  <section class="hero" id="heroSection">
+    <h1>Buy and Sell Anything Online</h1>
+    <p>
+      Create your own marketplace website like Amazon and start selling
+      electronics, fashion, home products, beauty items, books, and much more.
+    </p>
+    <button onclick="showPage('seller')">Start Selling</button>
+  </section>
+
+  <section class="section">
+    <div id="homeCategories">
+      <h2>Shop by Category</h2>
+      <div class="categories">
+        <div class="category-card" onclick="showPage('Electronics')">
+          Electronics<br><small>Phones, laptops, headphones</small>
+        </div>
+        <div class="category-card" onclick="showPage('Fashion')">
+          Fashion<br><small>Clothes, shoes, bags</small>
+        </div>
+        <div class="category-card" onclick="showPage('Home')">
+          Home<br><small>Furniture, kitchen, decor</small>
+        </div>
+        <div class="category-card" onclick="showPage('Beauty')">
+          Beauty<br><small>Skincare, makeup, perfume</small>
+        </div>
+        <div class="category-card" onclick="showPage('Books')">
+          Books<br><small>Novels, school, business</small>
+        </div>
+        <div class="category-card" onclick="showPage('Sports')">
+          Sports<br><small>Fitness, gear, accessories</small>
+        </div>
+      </div>
+    </div>
+
+    <div id="pageTitleBox">
+      <h2 id="pageTitle">Featured Products</h2>
+    </div>
+
+    <div id="productsContainer"></div>
+
+    <div id="cartBox">
+      <h2>Your Cart</h2>
+      <div id="cartItems">No products added yet.</div>
+      <div id="cartTotal">Total: $0</div>
+    </div>
+
+    <div class="seller-section" id="sellerSection">
+      <h2>Quick Demo Checkout</h2>
+      <p>
+        Had lpartie demo only. L user y9dar ydkhl smiyto w l3onwan, w ykml
+        talab bla ma y3ammar les infos dyal la carte. T9dar tst3mlha ghir bach
+        tjarrab site w workflow dyal commande.
+      </p>
+
+      <form id="checkoutForm">
+        <input type="text" id="fullName" placeholder="Full name" />
+        <input type="text" id="address" placeholder="Address" />
+        <input type="text" id="city" placeholder="City" />
+        <input type="text" id="phone" placeholder="Phone number" />
+        <select id="paymentMethod">
+          <option value="Cash on Delivery">Cash on Delivery</option>
+          <option value="Test Mode">Test Mode</option>
+        </select>
+        <button type="button" onclick="placeOrder()">Place Order</button>
+      </form>
+
+      <div id="orderMessage"></div>
+    </div>
+  </section>
+
+  <footer>
+    <p>© 2026 ShopVerse - Your Online Marketplace</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>   
